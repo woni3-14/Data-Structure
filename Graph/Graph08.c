@@ -2,6 +2,9 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #define MAX_VERTICES 50
+
+// 브릿지 찾기 함수 작성
+
 typedef struct GraphNode
 {
 	int vertex;

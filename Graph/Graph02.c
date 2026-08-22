@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+// 인접 행렬 + dfs
+
 #define TRUE 1
 #define FALSE 0
 #define MAX_VERTICES 50
@@ -62,13 +64,14 @@ int main(){
     GraphType* g;
     g=(GraphType*)malloc(sizeof(GraphType));
     init(g);
-    for(int i=0;i<4;i++)
+    for(int i=0;i<5;i++)
         insert_vertex(g,i);
     insert_edge(g,0,1);
     insert_edge(g,0,2);
     insert_edge(g,0,3);
     insert_edge(g,1,2);
-    insert_edge(g,2,3);
+    insert_edge(g,1,4);
+    insert_edge(g,3,4);
 
     printf("깊이 우선 탐색\n");
     dfs_mat(g,0);
