@@ -9,6 +9,26 @@ typedef struct TreeNode{
     struct TreeNode *left,*right;
 }TreeNode;
 
+/*
+ 이진 트리의 성질
+ : 노드의 개수=n => 간선의 개수 n-1;
+   높이가 h => h~2^h-1개의 노드를 가진다.
+   노드가 n => [log(n+1)]~n 높이를 가진다.
+
+ 이진 트리의 표현법
+ : 배열:
+    노드 i의 부모 인덱스=i/2;
+    노드 i의 왼쪽 자식 인덱스=2i;
+    노드 i의 오른쪽 자식 인덱스=2i+1;
+    인덱스 0은 사용되지 않음
+
+   링크:
+    노드=구조체;
+    구조체=data+leftlink+rightlink;
+*/
+
+
+
 TreeNode n1={1, NULL, NULL};
 TreeNode n2={4, &n1, NULL};
 TreeNode n3={16, NULL, NULL};
@@ -41,6 +61,7 @@ void postorder(TreeNode* root){
         printf("[%d]",root->data);
     }
 }
+
 //recursionX, 반복 순회
 #define SIZE 100
 int top=-1;
@@ -60,7 +81,7 @@ TreeNode* pop(){
     return p;
 }
 
-//반복 중위 순회 
+//반복 중위 순회 (이거만 수업에서 다룸)
 void inorder_iter(TreeNode* root){
     while(1){
         for(;root;root=root->left){

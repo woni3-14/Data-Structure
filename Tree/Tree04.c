@@ -110,9 +110,12 @@ int main() {
                 printf("찾는 이름이 없습니다.\n");
         } 
         else if (menu == 'd') {
-            // 삭제 기능은 생략했으나, 일반적인 BST 삭제 알고리즘을 사용하면 됩니다.
-            printf("삭제 기능은 구현이 필요합니다.\n");
+            printf("친구의 이름: ");
+            scanf("%s", name);
+            root=delete_node(root, name);
+            printf("%s를 삭제했습니다.\n",name);
         }
+        else if(menu!='i'&&menu!='s'&&menu!='d') break;
     }
     return 0;
 }

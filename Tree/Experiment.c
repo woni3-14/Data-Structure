@@ -64,6 +64,7 @@ TreeNode* delete_node(TreeNode* root, int data) {
             free(root);
             return temp;
         }
+        // 세 번째 경우
         TreeNode* temp = min_value_node(root->right);
 
         root->key=temp->key;
